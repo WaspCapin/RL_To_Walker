@@ -15,10 +15,8 @@ function Convert-RuneliteToWalker {
     }
 }
 
-# Initialize conversion log
 $conversionLog = @()
 
-# Main loop
 while ($true) {
     Clear-Host
     
@@ -39,7 +37,6 @@ while ($true) {
     # Get RuneLite X coordinate
     $RLX = Read-Host "Enter RuneLite X (or 'q' to quit)"
     
-    # Check for quit
     if ($RLX -eq 'q' -or $RLX -eq 'Q') {
         Write-Host ""
         Write-Host "Exiting converter. Goodbye!" -ForegroundColor Yellow
@@ -61,10 +58,8 @@ while ($true) {
         continue
     }
     
-    # Perform conversion
     $Walker = Convert-RuneliteToWalker -X $RLX -Y $RLY
     
-    # Add to log
     $conversionLog += @{
         RLX = $RLX
         RLY = $RLY
@@ -72,7 +67,6 @@ while ($true) {
         WalkerY = $Walker.Y
     }
     
-    # Display result
     Write-Host ""
     Write-Host "Walker V2 Coordinates: " -NoNewline -ForegroundColor Green
     Write-Host "[$($Walker.X), $($Walker.Y)]" -ForegroundColor Yellow
@@ -82,3 +76,4 @@ while ($true) {
     Write-Host "Press Enter to convert another..." -ForegroundColor Cyan
     Read-Host
 }
+
